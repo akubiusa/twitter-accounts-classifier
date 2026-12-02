@@ -9,10 +9,7 @@ const deferredResolutionSchema = z.object({
   ...resolutionBaseSchema,
   deferReason: z.enum(['human_judgment_required', 'oversized_scope']),
   issueNumber: z.number().int().positive(),
-  issueUrl: z
-    .string()
-    .url()
-    .regex(/^https:\/\/github\.com\/[^/]+\/[^/]+\/issues\/\d+$/),
+  issueUrl: z.url().regex(/^https:\/\/github\.com\/[^/]+\/[^/]+\/issues\/\d+$/),
 })
 
 export const weeklyReviewResolutionSchema = z
@@ -26,7 +23,7 @@ export const weeklyReviewResolutionSchema = z
     const issueNumber = Number(resolution.issueUrl.split('/').at(-1))
     if (issueNumber !== resolution.issueNumber) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: 'custom',
         path: ['issueUrl'],
         message: 'issueUrl must match issueNumber',
       })
@@ -90,7 +87,7 @@ export const weeklyReviewSummarySchema = z
   .superRefine((review, ctx) => {
     const sampleIds = new Set(review.judgments.map((judgment) => judgment.sampleId))
     if (sampleIds.size !== review.judgments.length) {
-      ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'judgment sampleId must be unique' })
+      ctx.addIssue({ code: 'custom', message: 'judgment sampleId must be unique' })
     }
 
     const reviewed = review.judgments.filter((judgment) => judgment.verdict !== 'skipped').length
@@ -111,7 +108,7 @@ export const weeklyReviewSummarySchema = z
     for (const [field, value] of Object.entries(expected)) {
       if (review[field as keyof typeof expected] !== value) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: 'custom',
           path: [field],
           message: `${field} does not match judgments`,
         })
@@ -123,14 +120,14 @@ export const weeklyReviewFindingResolutionSchema = weeklyReviewResolutionSchema
 
 export const weeklyReviewFindingCandidateSchema = z.object({
   type: z.string().min(1),
-  dimensions: z.record(z.string()),
+  dimensions: z.record(z.string(), z.string()),
   primaryScopeType: z.string().min(1),
   primaryScopeId: z.string().min(1),
   confidence: z.number().min(0).max(1),
   sampleCount: z.number().int().min(0),
   sampleReference: z.array(z.string()),
   evidenceReference: z.string().min(1),
-  structuredMeasurement: z.record(z.unknown()),
+  structuredMeasurement: z.record(z.string(), z.unknown()),
   suggestedSeverity: severitySchema,
   unavailableReason: z.string().optional(),
   resolution: weeklyReviewFindingResolutionSchema.optional(),
@@ -153,7 +150,7 @@ export const structuredOutputSchema = z
   .superRefine((output, ctx) => {
     if (output.schemaVersion >= 2 && !output.review) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: 'custom',
         path: ['review'],
         message: 'review is required for schemaVersion >= 2',
       })
@@ -166,7 +163,7 @@ export const structuredOutputSchema = z
           judgment.resolution?.status !== 'deferred_to_issue'
         ) {
           ctx.addIssue({
-            code: z.ZodIssueCode.custom,
+            code: 'custom',
             path: ['review', 'judgments', index, 'resolution'],
             message:
               'misclassification resolution must be fixed or deferred_to_issue for schemaVersion >= 3',
@@ -176,7 +173,7 @@ export const structuredOutputSchema = z
       for (const [index, finding] of output.findings.entries()) {
         if (!finding.resolution) {
           ctx.addIssue({
-            code: z.ZodIssueCode.custom,
+            code: 'custom',
             path: ['findings', index, 'resolution'],
             message: 'finding resolution is required for schemaVersion >= 3',
           })

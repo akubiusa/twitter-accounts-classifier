@@ -118,7 +118,8 @@ export function loadBlockerConfig(path = 'data/config.json'): BlockerAppConfig {
           issue.path.length === 1 &&
           issue.path[0] === 'accounts' &&
           (issue.code === 'too_small' ||
-            (issue.code === 'invalid_type' && issue.received === 'undefined')),
+            (issue.code === 'invalid_type' &&
+              (raw as { accounts?: unknown } | null)?.accounts === undefined)),
       )
       if (accountsIssue) {
         throw new Error("config must declare at least one account in 'accounts'", { cause: error })
