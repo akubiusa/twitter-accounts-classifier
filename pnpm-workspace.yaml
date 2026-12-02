@@ -13,6 +13,9 @@ injectWorkspacePackages: true
 overrides:
   jiti: 2.7.0
 
+minimumReleaseAgeExclude:
+  - "@book000/*"
+
 # Prisma Clientのpostinstallはworkspace内のgeneratedディレクトリへ出力する。
 # side-effects cacheでpostinstallを省略すると生成物が欠落するため、毎回実行させる。
 sideEffectsCache: false
