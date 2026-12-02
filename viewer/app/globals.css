@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 @config '../tailwind.config.ts';
 
-/* Tailwind v4 では border のデフォルト色が currentColor になったため、v3 の gray-200 を維持する。 */
+/* border のデフォルト色を gray-200 に統一する (Tailwind の既定は currentColor)。 */
 @layer base {
   *,
   ::after,
@@ -9,6 +9,16 @@
   ::backdrop,
   ::file-selector-button {
     border-color: var(--color-gray-200, currentColor);
+  }
+
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-gray-400);
   }
 }
 
