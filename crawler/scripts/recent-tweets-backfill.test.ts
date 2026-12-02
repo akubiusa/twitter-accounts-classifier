@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest'
+import { describe, expect, it, vi, type Mock } from 'vitest'
 import type { PrismaClient } from '../generated/prisma'
 import type { AccountProfileInput } from '../db/account-repository'
 import type { TweetInput } from '../db/tweet-repository'
@@ -58,10 +58,13 @@ const tweet: TweetInput = {
   source: 'profile',
 }
 
+// Promise を返す mockImplementation を渡すモックは、型を明示して直接使う (no-misused-promises 回避)
+type LooseMock = Mock<(...args: never[]) => unknown>
+
 function makeDependencies(): RecentTweetsBackfillDependencies & {
-  transaction: ReturnType<typeof vi.fn>
-  accountUpdate: ReturnType<typeof vi.fn>
-  accountUpdateMany: ReturnType<typeof vi.fn>
+  transaction: LooseMock
+  accountUpdate: LooseMock
+  accountUpdateMany: LooseMock
   authenticatedClose: ReturnType<typeof vi.fn>
   upsertTweet: ReturnType<typeof vi.fn>
 } {
@@ -135,11 +138,11 @@ function installCoverageStateFake(
   deps: ReturnType<typeof makeDependencies>,
   coverage: CoverageState,
 ): void {
-  vi.mocked(deps.accountUpdate).mockImplementation(({ data }: { data: Partial<CoverageState> }) => {
+  deps.accountUpdate.mockImplementation(({ data }: { data: Partial<CoverageState> }) => {
     Object.assign(coverage, data)
     return Promise.resolve({} as never)
   })
-  vi.mocked(deps.accountUpdateMany).mockImplementation(
+  deps.accountUpdateMany.mockImplementation(
     ({
       where,
       data,
@@ -319,7 +322,7 @@ describe('runRecentTweetsBackfill', () => {
       return Promise.resolve({ account: profile, changed: false } as never)
     })
     vi.mocked(deps.upsertTweet).mockRejectedValue(new Error('synthetic tweet persistence failure'))
-    vi.mocked(deps.transaction).mockImplementation(
+    deps.transaction.mockImplementation(
       async (fn: (transactionClient: PrismaClient) => Promise<unknown>) => {
         try {
           const result = await fn(deps.prisma)

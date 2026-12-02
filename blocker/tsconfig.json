@@ -18,5 +18,5 @@
     "newLine": "lf"
   },
   "include": ["."],
-  "exclude": ["vitest.config.mts"]
+  "exclude": ["dist", "node_modules", "vitest.config.mts", "**/*.test.ts", "**/*.test-helper.ts"]
 }
