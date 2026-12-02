@@ -16,7 +16,7 @@ export function AttentionRequiredSkeleton(): React.ReactElement {
       <LoadingStatus label="attention required items" />
       <ul className="mt-2 space-y-2">
         {Array.from({ length: 3 }, (_, index) => (
-          <li key={index} className="rounded border p-3 text-sm dark:border-gray-700">
+          <li key={index} className="rounded-sm border p-3 text-sm dark:border-gray-700">
             <Skeleton className="h-4 w-full" />
           </li>
         ))}
@@ -46,7 +46,7 @@ export function AttentionRequiredSection({
           {items.map((item, index) => (
             <li
               key={`${item.service}-${item.kind}-${index}`}
-              className="rounded border p-3 text-sm dark:border-gray-700"
+              className="rounded-sm border p-3 text-sm dark:border-gray-700"
             >
               <span className="mr-2 text-gray-500 dark:text-gray-400">
                 {formatDateTime(item.occurredAt)}

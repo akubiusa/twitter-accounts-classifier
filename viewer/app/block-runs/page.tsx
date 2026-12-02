@@ -66,7 +66,7 @@ export default async function BlockRunsPage({
           <p className="text-sm text-gray-500 dark:text-gray-400">No blocks recorded yet.</p>
         ) : (
           <>
-            <div className="overflow-x-auto rounded-lg border bg-white shadow-sm dark:border-gray-700 dark:bg-gray-800">
+            <div className="overflow-x-auto rounded-lg border bg-white shadow-xs dark:border-gray-700 dark:bg-gray-800">
               <table className="w-full border-collapse text-sm">
                 <thead className="bg-gray-100 text-left dark:bg-gray-700">
                   <tr>
@@ -134,7 +134,7 @@ export default async function BlockRunsPage({
         {runs.length === 0 ? (
           <p className="text-sm text-gray-500 dark:text-gray-400">No block runs recorded yet.</p>
         ) : (
-          <div className="overflow-x-auto rounded-lg border bg-white shadow-sm dark:border-gray-700 dark:bg-gray-800">
+          <div className="overflow-x-auto rounded-lg border bg-white shadow-xs dark:border-gray-700 dark:bg-gray-800">
             <table className="w-full border-collapse text-sm">
               <thead className="bg-gray-100 text-left dark:bg-gray-700">
                 <tr>

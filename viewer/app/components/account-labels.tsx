@@ -22,7 +22,7 @@ function LabelCard({ label }: { label: AccountDetailLabel }): React.ReactElement
   const tone: keyof typeof BADGE_STYLES = label.value ? 'applied' : 'inactive'
   const detailsAvailable = label.confidence !== null && label.reason !== null
   return (
-    <li className="rounded-lg border bg-white p-3 text-sm shadow-sm dark:border-gray-700 dark:bg-gray-800">
+    <li className="rounded-lg border bg-white p-3 text-sm shadow-xs dark:border-gray-700 dark:bg-gray-800">
       <p className="font-medium">
         <span
           className={`mr-2 inline-block rounded-full px-2 py-0.5 text-xs font-medium ${BADGE_STYLES[tone]}`}

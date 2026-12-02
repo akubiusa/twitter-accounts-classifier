@@ -1,9 +1,9 @@
 {
   "ignores": [
     "@prisma/client",
+    "@tailwindcss/postcss",
     "@types/lodash",
     "@types/react-dom",
-    "autoprefixer",
     "eslint-config-next",
     "postcss"
   ]

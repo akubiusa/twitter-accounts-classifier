@@ -13,7 +13,7 @@ export function DashboardSummarySkeleton(): React.ReactElement {
         {Array.from({ length: 4 }, (_, index) => (
           <div
             key={index}
-            className="rounded-lg border bg-white p-4 shadow-sm dark:border-gray-700 dark:bg-gray-800"
+            className="rounded-lg border bg-white p-4 shadow-xs dark:border-gray-700 dark:bg-gray-800"
           >
             <Skeleton className="h-4 w-20" />
             <Skeleton className="mt-3 h-7 w-24" />

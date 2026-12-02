@@ -13,7 +13,7 @@ export function LabelOverviewSkeleton(): React.ReactElement {
     <section>
       <h2 className="text-lg font-semibold">Label overview</h2>
       <LoadingStatus label="label overview" />
-      <div className="rounded-lg border bg-white p-4 shadow-sm dark:border-gray-700 dark:bg-gray-800">
+      <div className="rounded-lg border bg-white p-4 shadow-xs dark:border-gray-700 dark:bg-gray-800">
         <Skeleton className="h-48 w-full" />
         <div className="mt-4 flex flex-wrap gap-3">
           {Array.from({ length: 5 }, (_, index) => (
