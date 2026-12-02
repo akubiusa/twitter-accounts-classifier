@@ -30,7 +30,7 @@ Node.js 24 (各パッケージの `.node-version`) と、`package.json` の `pac
 | コマンド | 内容 |
 | --- | --- |
 | `pnpm lint` | ESLint (`@book000/eslint-config`) |
-| `pnpm typecheck` | `tsc --noEmit` |
+| `pnpm typecheck` | `tsc -p tsconfig.typecheck.json` (`noEmit`。`twitter-client`・`crawler`・`blocker`・`analyzer` はテストも含めて型検査する) |
 | `pnpm test` | Vitest |
 | `pnpm format` | Prettier (`--check`) |
 | `pnpm check` | lint・typecheck・test を並列実行 |
