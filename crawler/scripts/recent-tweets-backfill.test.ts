@@ -58,7 +58,7 @@ const tweet: TweetInput = {
   source: 'profile',
 }
 
-// vitest 5 では `ReturnType<typeof vi.fn>` や `vi.mocked()` 経由だと mockImplementation の型が void 戻り値の overload を含み、Promise を返す実装が no-misused-promises になるため、関数型を明示したモックを直接使う
+// Promise を返す mockImplementation を渡すモックは、型を明示して直接使う (no-misused-promises 回避)
 type LooseMock = Mock<(...args: never[]) => unknown>
 
 function makeDependencies(): RecentTweetsBackfillDependencies & {
