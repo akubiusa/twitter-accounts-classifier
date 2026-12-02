@@ -201,12 +201,13 @@ describe('attemptBlock', () => {
   it('createBlock 実行前に outbox entry を pending_remote で作成する', async () => {
     const deps = fakeDeps()
     const callOrder: string[] = []
-    vi.mocked(deps.findOrCreateOutboxEntry).mockImplementation(() => {
+    // vi.mocked() 経由だと vitest 5 で mockImplementation の型が void 戻り値の overload を含み、Promise を返す実装が no-misused-promises になるため、モックを直接使う
+    deps.findOrCreateOutboxEntry.mockImplementation(() => {
       callOrder.push('outbox_created')
       return Promise.resolve({ id: 'outbox-1', status: 'pending_remote' })
     })
     const client = createMockClient()
-    vi.mocked(client.createBlock).mockImplementation(() => {
+    client.createBlock.mockImplementation(() => {
       callOrder.push('remote_block_called')
       return Promise.resolve()
     })
