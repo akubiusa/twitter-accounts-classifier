@@ -1,6 +1,7 @@
 {
   "ignores": [
     "@prisma/client",
+    "@tailwindcss/postcss",
     "@types/lodash",
     "@types/react-dom",
     "eslint-config-next",
