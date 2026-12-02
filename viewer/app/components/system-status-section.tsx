@@ -20,7 +20,7 @@ export function SystemStatusSkeleton(): React.ReactElement {
         {Array.from({ length: 3 }, (_, index) => (
           <div
             key={index}
-            className="rounded-lg border bg-white p-4 shadow-sm dark:border-gray-700 dark:bg-gray-800"
+            className="rounded-lg border bg-white p-4 shadow-xs dark:border-gray-700 dark:bg-gray-800"
           >
             <div className="flex items-center justify-between">
               <Skeleton className="h-5 w-24" />
@@ -61,7 +61,7 @@ function SystemStatusCard({
   now: Date
 }): React.ReactElement {
   return (
-    <div className="rounded-lg border bg-white p-4 shadow-sm dark:border-gray-700 dark:bg-gray-800">
+    <div className="rounded-lg border bg-white p-4 shadow-xs dark:border-gray-700 dark:bg-gray-800">
       <div className="flex items-center justify-between">
         <h3 className="font-semibold">{SERVICE_LABELS[entry.service]}</h3>
         <StatusBadge status={entry.healthStatus} />

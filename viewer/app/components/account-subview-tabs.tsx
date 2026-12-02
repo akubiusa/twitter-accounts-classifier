@@ -99,7 +99,7 @@ function ClassificationEntryItem({
   entry: AccountClassificationEntryView
 }): React.ReactElement {
   return (
-    <li className="rounded-lg border bg-white p-3 text-sm shadow-sm dark:border-gray-700 dark:bg-gray-800">
+    <li className="rounded-lg border bg-white p-3 text-sm shadow-xs dark:border-gray-700 dark:bg-gray-800">
       <span className="font-medium">{entry.labelKey}</span>{' '}
       <span className="text-gray-500 dark:text-gray-400">
         {entry.value ? 'true' : 'false'} · confidence {entry.confidence.toFixed(2)} · {entry.reason}
@@ -159,7 +159,7 @@ function EvidenceView({ entries }: { entries: AccountEvidenceView[] }): React.Re
       {entries.map((entry) => (
         <li
           key={entry.findingId}
-          className="rounded-lg border bg-white p-3 text-sm shadow-sm dark:border-gray-700 dark:bg-gray-800"
+          className="rounded-lg border bg-white p-3 text-sm shadow-xs dark:border-gray-700 dark:bg-gray-800"
         >
           <Link
             href={`/review/findings/${entry.findingId}`}
@@ -202,7 +202,7 @@ export function RelationsView({
         {items.map((entry) => (
           <li
             key={entry.blockId}
-            className="rounded-lg border bg-white p-3 text-sm shadow-sm dark:border-gray-700 dark:bg-gray-800"
+            className="rounded-lg border bg-white p-3 text-sm shadow-xs dark:border-gray-700 dark:bg-gray-800"
           >
             <Link
               href={`/accounts/${entry.counterpartAccountId}`}
@@ -229,7 +229,7 @@ export function RelationsView({
           type="button"
           onClick={onLoadMore}
           disabled={loadingMore}
-          className="self-start rounded border px-3 py-1 text-sm text-blue-600 hover:underline disabled:opacity-50 dark:border-gray-700 dark:text-blue-400"
+          className="self-start rounded-sm border px-3 py-1 text-sm text-blue-600 hover:underline disabled:opacity-50 dark:border-gray-700 dark:text-blue-400"
         >
           Load more
         </button>
@@ -253,7 +253,7 @@ export function HistoryView({
       {entries.map((entry) => (
         <li
           key={entry.id}
-          className="rounded-lg border bg-white p-3 text-sm shadow-sm dark:border-gray-700 dark:bg-gray-800"
+          className="rounded-lg border bg-white p-3 text-sm shadow-xs dark:border-gray-700 dark:bg-gray-800"
         >
           <span className="font-medium">{entry.labelKey}</span>{' '}
           <span className="text-gray-500 dark:text-gray-400">

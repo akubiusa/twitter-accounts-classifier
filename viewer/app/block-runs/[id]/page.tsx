@@ -78,7 +78,7 @@ export default async function BlockRunDetailPage({
         ← Back to block runs
       </Link>
 
-      <section className="rounded-lg border bg-white p-4 shadow-sm dark:border-gray-700 dark:bg-gray-800">
+      <section className="rounded-lg border bg-white p-4 shadow-xs dark:border-gray-700 dark:bg-gray-800">
         <div className="flex items-center gap-3">
           <h1 className="text-2xl font-semibold">Block run</h1>
           <StatusBadge status={run.status} />
@@ -119,7 +119,7 @@ export default async function BlockRunDetailPage({
             No accounts were processed in this run.
           </p>
         ) : (
-          <div className="overflow-x-auto rounded-lg border bg-white shadow-sm dark:border-gray-700 dark:bg-gray-800">
+          <div className="overflow-x-auto rounded-lg border bg-white shadow-xs dark:border-gray-700 dark:bg-gray-800">
             <table className="w-full border-collapse text-sm">
               <thead className="bg-gray-100 text-left dark:bg-gray-700">
                 <tr>

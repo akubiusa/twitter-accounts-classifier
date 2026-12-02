@@ -56,7 +56,7 @@ export function ResponsiveTable<T>({
         {rows.map((row) => (
           <div
             key={rowKey(row)}
-            className="rounded-lg border bg-white p-3 text-sm shadow-sm dark:border-gray-700 dark:bg-gray-800"
+            className="rounded-lg border bg-white p-3 text-sm shadow-xs dark:border-gray-700 dark:bg-gray-800"
           >
             {primaryColumns.map((column) => (
               <div key={column.key} className="flex justify-between gap-2">

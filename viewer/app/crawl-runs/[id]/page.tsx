@@ -129,7 +129,7 @@ export default async function CrawlRunDetailPage({
         ← Back to crawl runs
       </Link>
 
-      <section className="rounded-lg border bg-white p-4 shadow-sm dark:border-gray-700 dark:bg-gray-800">
+      <section className="rounded-lg border bg-white p-4 shadow-xs dark:border-gray-700 dark:bg-gray-800">
         <div className="flex items-center gap-3">
           <h1 className="text-2xl font-semibold">Crawl run</h1>
           <StatusBadge status={run.status} />
@@ -190,7 +190,7 @@ export default async function CrawlRunDetailPage({
             No accounts were processed in this run.
           </p>
         ) : (
-          <div className="overflow-x-auto rounded-lg border bg-white shadow-sm dark:border-gray-700 dark:bg-gray-800">
+          <div className="overflow-x-auto rounded-lg border bg-white shadow-xs dark:border-gray-700 dark:bg-gray-800">
             <table className="w-full border-collapse text-sm">
               <thead className="bg-gray-100 text-left dark:bg-gray-700">
                 <tr>
@@ -268,7 +268,7 @@ export default async function CrawlRunDetailPage({
                                               <summary className="cursor-pointer text-blue-600 hover:underline dark:text-blue-400">
                                                 Raw response
                                               </summary>
-                                              <pre className="mt-1 max-h-64 overflow-auto rounded bg-gray-100 p-2 text-xs whitespace-pre-wrap dark:bg-gray-900">
+                                              <pre className="mt-1 max-h-64 overflow-auto rounded-sm bg-gray-100 p-2 text-xs whitespace-pre-wrap dark:bg-gray-900">
                                                 {warning.rawResponseSnippet}
                                               </pre>
                                             </details>

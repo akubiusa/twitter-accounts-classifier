@@ -4,7 +4,7 @@ function Skeleton({ className }: { className: string }): React.ReactElement {
   return (
     <div
       aria-hidden="true"
-      className={`animate-pulse rounded bg-gray-200 motion-reduce:animate-none dark:bg-gray-700 ${className}`}
+      className={`animate-pulse rounded-sm bg-gray-200 motion-reduce:animate-none dark:bg-gray-700 ${className}`}
     />
   )
 }
@@ -67,7 +67,7 @@ export function DetailLoading({
       <Skeleton className="h-5 w-36" />
       <section
         aria-label={title}
-        className="rounded-lg border bg-white p-4 shadow-sm dark:border-gray-700 dark:bg-gray-800"
+        className="rounded-lg border bg-white p-4 shadow-xs dark:border-gray-700 dark:bg-gray-800"
       >
         <Skeleton className="h-8 w-60" />
         <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -86,7 +86,7 @@ export function DetailLoading({
             {Array.from({ length: 3 }, (_, itemIndex) => (
               <div
                 key={itemIndex}
-                className="rounded-lg border bg-white p-3 shadow-sm dark:border-gray-700 dark:bg-gray-800"
+                className="rounded-lg border bg-white p-3 shadow-xs dark:border-gray-700 dark:bg-gray-800"
               >
                 <Skeleton className="h-5 w-2/5" />
                 <Skeleton className="mt-3 h-5 w-full" />

@@ -42,7 +42,7 @@ const stageColumns: ResponsiveTableColumn<OperationStageView>[] = [
     header: 'Status',
     priority: 'primary',
     render: (stage) => (
-      <span className={`rounded px-2 py-0.5 ${stageStatusBadge(stage.status).className}`}>
+      <span className={`rounded-sm px-2 py-0.5 ${stageStatusBadge(stage.status).className}`}>
         {stageStatusBadge(stage.status).label}
       </span>
     ),

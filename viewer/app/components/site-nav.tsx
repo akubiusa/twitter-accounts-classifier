@@ -91,7 +91,7 @@ export function SiteNav({
   return (
     <nav
       aria-label="Primary navigation"
-      className="border-b bg-white px-4 py-3 shadow-sm sm:px-6 sm:py-4 dark:border-gray-700 dark:bg-gray-800"
+      className="border-b bg-white px-4 py-3 shadow-xs sm:px-6 sm:py-4 dark:border-gray-700 dark:bg-gray-800"
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
         <button

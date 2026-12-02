@@ -44,7 +44,7 @@ export function PolicyRawViewer(): React.ReactElement {
       <button
         type="button"
         onClick={handleToggle}
-        className="rounded border px-3 py-1 text-sm hover:bg-gray-100 dark:border-gray-700 dark:hover:bg-gray-700"
+        className="rounded-sm border px-3 py-1 text-sm hover:bg-gray-100 dark:border-gray-700 dark:hover:bg-gray-700"
       >
         {isExpanded ? 'Hide raw policy' : 'Show raw policy'}
       </button>
@@ -53,7 +53,7 @@ export function PolicyRawViewer(): React.ReactElement {
           {isLoading && <p className="text-sm text-gray-500 dark:text-gray-400">Loading...</p>}
           {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
           {content !== null && !isLoading && !error && (
-            <pre className="overflow-x-auto rounded bg-gray-100 p-3 text-xs dark:bg-gray-900">
+            <pre className="overflow-x-auto rounded-sm bg-gray-100 p-3 text-xs dark:bg-gray-900">
               {content}
             </pre>
           )}

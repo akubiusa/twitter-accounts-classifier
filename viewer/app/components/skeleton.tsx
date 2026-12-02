@@ -22,7 +22,7 @@ export function Skeleton({ className }: { className: string }): React.ReactEleme
   return (
     <div
       aria-hidden="true"
-      className={`animate-pulse rounded bg-gray-200 motion-reduce:animate-none dark:bg-gray-700 ${className}`}
+      className={`animate-pulse rounded-sm bg-gray-200 motion-reduce:animate-none dark:bg-gray-700 ${className}`}
     />
   )
 }

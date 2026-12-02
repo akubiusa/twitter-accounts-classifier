@@ -45,7 +45,7 @@ export function LabelDistributionChart({
 
   if (entries.length === 0) {
     return (
-      <div className="rounded-lg border bg-white p-4 shadow-sm dark:border-gray-700 dark:bg-gray-800">
+      <div className="rounded-lg border bg-white p-4 shadow-xs dark:border-gray-700 dark:bg-gray-800">
         <p className="text-sm text-gray-500 dark:text-gray-400">No label data available yet.</p>
       </div>
     )
@@ -62,7 +62,7 @@ export function LabelDistributionChart({
   }))
 
   return (
-    <div className="rounded-lg border bg-white p-4 shadow-sm dark:border-gray-700 dark:bg-gray-800">
+    <div className="rounded-lg border bg-white p-4 shadow-xs dark:border-gray-700 dark:bg-gray-800">
       <ResponsiveContainer width="100%" height={Math.max(200, entries.length * 40)}>
         <BarChart data={data} layout="vertical" margin={{ left: 24 }}>
           <CartesianGrid strokeDasharray="3 3" />

@@ -42,7 +42,7 @@ const config = [
   },
   {
     // postcss.config.js は CommonJS のままにする。
-    // postcss/autoprefixer の設定ローダーはこのファイルを同期的に解決し、ESM をサポートしないため。
+    // postcss の設定ローダーはこのファイルを同期的に解決し、ESM をサポートしないため。
     files: ['postcss.config.js'],
     rules: {
       'unicorn/prefer-module': 'off',

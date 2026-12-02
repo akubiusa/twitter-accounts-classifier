@@ -160,7 +160,7 @@ export default async function OverviewPage(): Promise<React.JSX.Element> {
                   {snapshot.latestPipeline.stages.map((stage) => (
                     <li
                       key={stage.stageKey}
-                      className="rounded border p-2 text-sm dark:border-gray-700"
+                      className="rounded-sm border p-2 text-sm dark:border-gray-700"
                     >
                       <span className="font-medium">{pipelineStageLabel(stage.stageKey)}</span>:{' '}
                       {PIPELINE_STATUS_LABEL[stage.status] ?? stage.status}

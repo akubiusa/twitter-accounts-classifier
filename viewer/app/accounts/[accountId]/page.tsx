@@ -49,7 +49,7 @@ async function LegacyAccountDetailPage({
         ← Back to accounts
       </Link>
 
-      <section className="rounded-lg border bg-white p-4 shadow-sm dark:border-gray-700 dark:bg-gray-800">
+      <section className="rounded-lg border bg-white p-4 shadow-xs dark:border-gray-700 dark:bg-gray-800">
         <div className="flex items-start gap-4">
           {account.profileImageUrl && (
             <Image
@@ -112,7 +112,7 @@ async function LegacyAccountDetailPage({
             {recentTweets.map((tweet) => (
               <li
                 key={tweet.id}
-                className="rounded-lg border bg-white p-3 text-sm shadow-sm dark:border-gray-700 dark:bg-gray-800"
+                className="rounded-lg border bg-white p-3 text-sm shadow-xs dark:border-gray-700 dark:bg-gray-800"
               >
                 <p>{tweet.fullText}</p>
                 <p className="mt-1 text-xs text-gray-400 dark:text-gray-500">
@@ -141,7 +141,7 @@ async function LegacyAccountDetailPage({
               <li key={entry.id}>
                 <Link
                   href={`/accounts/${entry.id}`}
-                  className="flex items-center gap-3 rounded-lg border bg-white p-3 text-sm shadow-sm hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700"
+                  className="flex items-center gap-3 rounded-lg border bg-white p-3 text-sm shadow-xs hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700"
                 >
                   {entry.profileImageUrl && (
                     <Image
@@ -177,7 +177,7 @@ async function LegacyAccountDetailPage({
               <li key={entry.id}>
                 <Link
                   href={`/accounts/${entry.id}`}
-                  className="flex items-center gap-3 rounded-lg border bg-white p-3 text-sm shadow-sm hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700"
+                  className="flex items-center gap-3 rounded-lg border bg-white p-3 text-sm shadow-xs hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700"
                 >
                   {entry.profileImageUrl && (
                     <Image
@@ -213,7 +213,7 @@ async function LegacyAccountDetailPage({
               <li key={entry.id}>
                 <Link
                   href={`/accounts/${entry.id}`}
-                  className="flex items-center gap-3 rounded-lg border bg-white p-3 text-sm shadow-sm hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700"
+                  className="flex items-center gap-3 rounded-lg border bg-white p-3 text-sm shadow-xs hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700"
                 >
                   {entry.profileImageUrl && (
                     <Image
