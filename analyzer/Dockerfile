@@ -1,3 +1,5 @@
+FROM ghcr.io/pnpm/pnpm:12.24.0 AS pnpm
+
 FROM node:24-bookworm-slim AS build
 
 RUN apt-get update && apt-get install -y --no-install-recommends openssl \
@@ -7,8 +9,8 @@ WORKDIR /app
 COPY pnpm-workspace.yaml package.json pnpm-lock.yaml ./
 COPY analyzer/package.json analyzer/package.json
 COPY id-boundary/package.json id-boundary/package.json
-# Node.js 25 以降は corepack を同梱しないため、明示的にインストールしてから有効化する。
-RUN npm install -g corepack@0.36.0 && corepack enable && corepack prepare pnpm@11.18.0 --activate && pnpm install --frozen-lockfile
+COPY --from=pnpm /opt/pnpm /opt/pnpm
+RUN ln -s /opt/pnpm/pnpm /usr/local/bin/pnpm && pnpm install --frozen-lockfile
 
 COPY prisma ./prisma
 COPY id-boundary ./id-boundary
@@ -24,7 +26,7 @@ RUN pnpm --filter analyzer deploy --prod /app/deploy/analyzer
 # typescript は @prisma/client の optional peer dependency として解決されるだけで、実行時には使われない。
 RUN find /app/deploy/analyzer/node_modules/.pnpm -maxdepth 1 -type d -name 'typescript@*' -exec rm -rf {} +
 
-FROM node:24-bookworm-slim
+FROM node:24-bookworm-slim AS runner
 
 ARG APPLICATION_VERSION=unknown
 ENV APPLICATION_VERSION=$APPLICATION_VERSION

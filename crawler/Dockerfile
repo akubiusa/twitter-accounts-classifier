@@ -1,3 +1,5 @@
+FROM ghcr.io/pnpm/pnpm:12.24.0 AS pnpm
+
 FROM node:24-bookworm-slim AS build
 
 RUN apt-get update && apt-get install -y --no-install-recommends openssl \
@@ -8,8 +10,8 @@ COPY pnpm-workspace.yaml package.json pnpm-lock.yaml ./
 COPY crawler/package.json crawler/package.json
 COPY twitter-client/package.json twitter-client/package.json
 COPY id-boundary/package.json id-boundary/package.json
-# Node.js 25 以降は corepack を同梱しないため、明示的にインストールしてから有効化する。
-RUN npm install -g corepack@0.36.0 && corepack enable && corepack prepare pnpm@11.18.0 --activate && pnpm install --frozen-lockfile
+COPY --from=pnpm /opt/pnpm /opt/pnpm
+RUN ln -s /opt/pnpm/pnpm /usr/local/bin/pnpm && pnpm install --frozen-lockfile
 
 COPY prisma ./prisma
 COPY twitter-client ./twitter-client
@@ -43,7 +45,7 @@ RUN find /app/deploy/crawler/node_modules/.pnpm -maxdepth 1 -type d -name 'types
 # 最終 stage へ COPY する前に削除しておかないと、devDependency を含む symlink 構成の node_modules が layer に残ってしまう。
 RUN rm -rf /app/crawler/node_modules
 
-FROM node:24-bookworm-slim
+FROM node:24-bookworm-slim AS runner
 
 # reusable-docker.yml が渡す APPLICATION_VERSION (semver) を実行時に process.env から読めるよう
 # ENV へ引き継ぐ。CrawlAccountRun.appVersion に記録し、warning がどのビルドで発生したか追跡する。

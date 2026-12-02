@@ -1,3 +1,5 @@
+FROM ghcr.io/pnpm/pnpm:12.24.0 AS pnpm
+
 FROM node:24-bookworm-slim AS build
 
 RUN apt-get update && apt-get install -y --no-install-recommends openssl \
@@ -9,8 +11,8 @@ COPY crawler/package.json crawler/package.json
 COPY viewer/package.json viewer/package.json
 COPY pipeline-health/package.json pipeline-health/package.json
 COPY id-boundary/package.json id-boundary/package.json
-# Node.js 25 以降は corepack を同梱しないため、明示的にインストールしてから有効化する。
-RUN npm install -g corepack@0.36.0 && corepack enable && corepack prepare pnpm@11.18.0 --activate && pnpm install --frozen-lockfile
+COPY --from=pnpm /opt/pnpm /opt/pnpm
+RUN ln -s /opt/pnpm/pnpm /usr/local/bin/pnpm && pnpm install --frozen-lockfile
 
 COPY prisma ./prisma
 COPY viewer ./viewer
@@ -25,7 +27,7 @@ RUN pnpm --filter viewer run build
 # next.config.ts の outputFileTracingRoot は pnpm workspace のルート (viewer/ の 1 つ上) に固定されている。
 # このためトレース結果もその構成を反映し、共有依存は .next/standalone/node_modules に、
 # アプリ本体は standalone ルートではなく .next/standalone/viewer/ にネストして配置される。
-FROM node:24-bookworm-slim
+FROM node:24-bookworm-slim AS runner
 
 ARG APPLICATION_VERSION=unknown
 ENV APPLICATION_VERSION=$APPLICATION_VERSION
