@@ -11,6 +11,10 @@ export default defineConfig({
       '@': dirname,
     },
   },
+  // tsconfig の `jsx: preserve` (Next.js 用) だと JSX が変換されずパースエラーになるため、テスト実行時は automatic runtime で変換する。
+  // vite 8 以降は oxc、それ以前は esbuild が変換を担当するため両方を指定する。
+  oxc: { jsx: { runtime: 'automatic' } },
+  esbuild: { jsx: 'automatic' },
   test: {
     environment: 'node',
     include: ['lib/**/*.test.ts', 'app/**/*.test.tsx'],
