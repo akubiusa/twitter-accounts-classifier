@@ -13,8 +13,6 @@ injectWorkspacePackages: true
 overrides:
   jiti: 2.7.0
 
-# 自組織の @book000/* パッケージは minimumReleaseAge による待機を免除し、公開直後に取り込む。
-# Renovate 側ではなく pnpm 側で除外する。
 minimumReleaseAgeExclude:
   - "@book000/*"
 
