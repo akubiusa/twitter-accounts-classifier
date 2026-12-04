@@ -24,9 +24,6 @@
     "db:generate": "prisma generate --schema=../prisma/schema.prisma && node ../prisma/scripts/stringify-bigint-types.mjs",
     "db:baseline": "bash ../prisma/baseline/apply.sh"
   },
-  "prisma": {
-    "seed": "tsx ../prisma/seed.ts"
-  },
   "dependencies": {
     "@book000/node-utils": "^1.0.0",
     "@prisma/client": "^6.0.0",
@@ -45,6 +42,6 @@
     "npm-run-all2": "^9.0.0",
     "prettier": "^3.0.0",
     "typescript": "^5.6.0",
-    "vitest": "^2.0.0"
+    "vitest": "^5.0.0"
   }
 }
