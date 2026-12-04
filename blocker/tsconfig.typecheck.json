@@ -3,6 +3,7 @@
   "compilerOptions": {
     "module": "Preserve",
     "moduleResolution": "Bundler",
+    "customConditions": ["source"],
     "noEmit": true
   },
   "include": ["."],

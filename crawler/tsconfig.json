@@ -18,5 +18,12 @@
     "newLine": "lf"
   },
   "include": ["."],
-  "exclude": ["dist", "node_modules", "vitest.config.mts", "**/*.test.ts", "**/*.test-helper.ts"]
+  "exclude": [
+    "dist",
+    "node_modules",
+    "vitest.config.mts",
+    "prisma.config.ts",
+    "**/*.test.ts",
+    "**/*.test-helper.ts"
+  ]
 }
