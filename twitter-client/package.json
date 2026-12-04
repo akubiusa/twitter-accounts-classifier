@@ -9,6 +9,7 @@
   "types": "dist/index.d.ts",
   "exports": {
     ".": {
+      "source": "./index.ts",
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     }
