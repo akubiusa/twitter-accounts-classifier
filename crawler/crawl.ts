@@ -237,6 +237,7 @@ function retryOptions(
 function priorityRateLimitRetry(
   deps: CrawlDependencies,
   trackRetryWait: (ms: number) => void,
+  maxWaitMs?: number,
 ): <T>(fn: () => Promise<T>) => Promise<T> {
   return async (fn) =>
     withTwitterRateLimitRetry(() => withTwitterRetry(fn, retryOptions(deps, trackRetryWait)), {
@@ -244,11 +245,15 @@ function priorityRateLimitRetry(
         trackRetryWait(ms)
         await deps.sleep(ms)
       },
+      maxWaitMs,
     })
 }
 
+// quota の 15 分 window に時計ずれの余裕を足した値。
+const AUTHOR_RATE_LIMIT_MAX_WAIT_MS = 16 * 60 * 1000
+
 /**
- * 投稿者単位の API 呼び出しでは、短い quota reset を待って再試行する。
+ * 投稿者単位の API 呼び出しでは、quota の reset を待って再試行する。
  * @param deps - wait を注入する crawl dependencies
  * @param trackRetryWait - account phase の待ち時間を記録する tracker
  * @param operation - 実行する API 呼び出し
@@ -259,7 +264,7 @@ function authorApiRetry<T>(
   trackRetryWait: (ms: number) => void,
   operation: () => Promise<T>,
 ): Promise<T> {
-  return priorityRateLimitRetry(deps, trackRetryWait)(operation)
+  return priorityRateLimitRetry(deps, trackRetryWait, AUTHOR_RATE_LIMIT_MAX_WAIT_MS)(operation)
 }
 
 /** measurePhaseDuration の結果。 */
