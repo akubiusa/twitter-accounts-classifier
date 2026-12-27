@@ -2825,6 +2825,67 @@ describe('runCrawlCycle', () => {
     )
   })
 
+  it.each([
+    { resetInMinutes: 10, expectedCalls: 2, waits: true },
+    { resetInMinutes: 20, expectedCalls: 1, waits: false },
+  ])(
+    'waits for the rate-limit reset only within the quota window (reset in $resetInMinutes min)',
+    async ({ resetInMinutes, expectedCalls, waits }) => {
+      const tweet = rawTweet('tweet1', rawUser('author1'))
+      const resetAt = Math.ceil(Date.now() / 1000) + resetInMinutes * 60
+      const getUserTweetsAndReplies = vi
+        .fn()
+        .mockRejectedValueOnce(
+          responseError(429, new Headers({ 'X-Rate-Limit-Reset': String(resetAt) })),
+        )
+        .mockResolvedValue({ data: { data: [] } })
+      const deps = makeDeps({
+        createOpenApiClient: vi.fn().mockResolvedValue({
+          client: {
+            getTweetApi: () => ({
+              getHomeTimeline: vi.fn().mockResolvedValue({ data: { data: [tweet] } }),
+              getHomeLatestTimeline: vi.fn().mockResolvedValue({ data: { data: [] } }),
+              getSearchTimeline: vi.fn().mockResolvedValue({ data: { data: [] } }),
+              getTweetDetail: vi.fn().mockResolvedValue({ data: { data: [] } }),
+            }),
+            getUserApi: () => ({
+              getUserByScreenName: vi.fn().mockResolvedValue({ data: rawUser('viewer1', 'v') }),
+              getUserTweetsAndReplies,
+            }),
+            getUserListApi: () => ({
+              getFollowing: vi.fn().mockResolvedValue({ data: [], nextCursor: undefined }),
+              getFollowers: vi.fn().mockResolvedValue({ data: [], nextCursor: undefined }),
+            }),
+            getBlocksApi: () => ({
+              getBlocks: vi.fn().mockResolvedValue({ data: [], nextCursor: undefined }),
+            }),
+          },
+        }),
+      })
+
+      await runCrawlCycle(deps)
+
+      expect(getUserTweetsAndReplies).toHaveBeenCalledTimes(expectedCalls)
+      if (waits) {
+        const waitMs = vi.mocked(deps.sleep).mock.calls[0]?.[0] ?? 0
+        expect(waitMs).toBeGreaterThan((resetInMinutes * 60 - 5) * 1000)
+        expect(waitMs).toBeLessThanOrEqual((resetInMinutes * 60 + 1) * 1000)
+        expect(deps.persistAuthorResultAtomic).toHaveBeenCalledWith(
+          expect.objectContaining({ retryWaitMs: waitMs, warnings: [] }),
+        )
+      } else {
+        expect(deps.sleep).not.toHaveBeenCalled()
+        expect(deps.recordCrawlAccountRun).toHaveBeenCalledWith(
+          expect.objectContaining({
+            warnings: expect.arrayContaining([
+              expect.objectContaining({ type: 'author_processing_failed', httpStatus: 429 }),
+            ]),
+          }),
+        )
+      }
+    },
+  )
+
   it('treats a 404 ResponseError as an expected unavailable account', async () => {
     const author = rawUser('author1')
     const tweet = rawTweet('tweet1', author)
