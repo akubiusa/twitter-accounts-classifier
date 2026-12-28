@@ -32,6 +32,39 @@ import type { PrismaClient } from './generated/prisma'
 
 const logger = Logger.configure('analyzer')
 
+// Postgres の再作成は数十秒で終わるため、約 1 分を超えて続く失敗は障害として報告する。
+const CONNECT_MAX_ATTEMPTS = 13
+const CONNECT_RETRY_DELAY_MS = 5000
+
+const TRANSIENT_CONNECT_MESSAGE =
+  /the database system is (shutting down|starting up|in recovery mode|not (yet )?accepting connections)/
+
+function isTransientConnectError(error: unknown): boolean {
+  if (!(error instanceof Error)) return false
+  // P1001 はサーバーへ到達できない場合のコード。
+  if ('errorCode' in error && error.errorCode === 'P1001') return true
+  return TRANSIENT_CONNECT_MESSAGE.test(error.message)
+}
+
+/**
+ * 一時的な接続エラーの間は再試行しながら、全クライアントを接続する。
+ * @param clients - 接続する Prisma クライアント
+ */
+async function connectWithRetry(clients: PrismaClient[]): Promise<void> {
+  for (let attempt = 1; ; attempt += 1) {
+    // Promise.all は接続中のクライアントを残して抜け、後続の切断が unhandled rejection になる。
+    const results = await Promise.allSettled(clients.map((client) => client.$connect()))
+    const failures = results.filter((result) => result.status === 'rejected')
+    if (failures.length === 0) return
+
+    const fatal = failures.find((failure) => !isTransientConnectError(failure.reason))
+    if (fatal || attempt >= CONNECT_MAX_ATTEMPTS) throw (fatal ?? failures[0]).reason
+
+    logger.warn(`database is not ready, retrying (${attempt}/${CONNECT_MAX_ATTEMPTS})`)
+    await new Promise((resolve) => setTimeout(resolve, CONNECT_RETRY_DELAY_MS))
+  }
+}
+
 /**
  * queue が空になるまで WorkItem を claim し続ける 1 レーン分の処理。
  * 複数レーンを並走させることで `ANALYZER_WORKER_CONCURRENCY` 分の並列 claim を実現する。
@@ -53,7 +86,7 @@ export async function main(): Promise<void> {
   const prisma = getPrismaClient()
   const leasePrisma = getLeasePrismaClient()
   logger.info('analyzer starting')
-  await Promise.all([prisma.$connect(), leasePrisma.$connect()])
+  await connectWithRetry([prisma, leasePrisma])
   await upsertComponentBuildIdentity(prisma, 'analyzer')
 
   // 起動時に記録しておかないと、queue が空で 1 件も処理しなかった期間の
