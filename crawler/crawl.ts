@@ -700,17 +700,20 @@ export async function runAuthorUnitPhase(
     }
   }
 
-  for (const [authorIndex, authorId] of uniqueAuthorIds.entries()) {
+  let previousAuthorStartedAt: number | undefined
+  for (const authorId of uniqueAuthorIds) {
     const existingCheckpoint = existingCheckpoints.get(authorId)
     // failed は一時的な障害に起因することがあるため、再起動を跨いだ再試行を許す。
     // success・unavailable は永続的な終了状態として skip する。
     if (existingCheckpoint && existingCheckpoint.status !== 'failed') continue
     // 最初のアカウントの前は待つ対象がないため、sleep はスキップする。
-    if (authorIndex > 0) {
-      await deps.sleep(deps.limits.authorFetchDelayMs)
+    if (previousAuthorStartedAt !== undefined) {
+      const elapsedMs = Date.now() - previousAuthorStartedAt
+      await deps.sleep(Math.max(0, deps.limits.authorFetchIntervalMs - elapsedMs))
     }
 
     const authorStartedAt = Date.now()
+    previousAuthorStartedAt = authorStartedAt
     const authorRetryWait = { ms: 0 }
     const trackAuthorRetryWait = createScopedRetryWaitTracker(trackRetryWait, authorRetryWait)
     const authorWarnings: CrawlWarning[] = []

@@ -20,8 +20,9 @@ export const CRAWL_LIMITS = {
   // fetchFollowing のページサイズ (200) と同値にし、
   // 必ず1ページ・1リクエストで完結させる。
   followEdgesPerLabeledAccount: 200,
-  // ペーシングなしでは単一ログインアカウントに多数のリクエストが集中し、レート制限や接続エラーが増えやすくなるため、固定の小休止でリクエスト頻度を平準化している。
-  authorFetchDelayMs: 300,
+  // recent tweets の quota は 15 分あたり 500 件のため、author の開始間隔をそれ以下の頻度に抑える。
+  // 固定の小休止にしないのは、処理に時間がかかった分まで待つと account の timeout に近づくため。
+  authorFetchIntervalMs: 1850,
 } as const
 
 export const TWITTER_RETRY = {

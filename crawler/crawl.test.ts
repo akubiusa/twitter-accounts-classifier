@@ -136,7 +136,7 @@ function makeDeps(overrides: Partial<CrawlDependencies> = {}): CrawlDependencies
       followEdgesPerAccount: 2000,
       blockEdgesPerAccount: 2000,
       followEdgesPerLabeledAccount: 200,
-      authorFetchDelayMs: 300,
+      authorFetchIntervalMs: 1850,
     },
     issueCookies: vi.fn().mockResolvedValue({ ct0: 'c0', authToken: 'a0' }),
     createOpenApiClient: vi.fn().mockResolvedValue({
@@ -2885,6 +2885,41 @@ describe('runCrawlCycle', () => {
       }
     },
   )
+
+  it('spaces author fetch starts so that they stay within the rate-limit quota', async () => {
+    const tweets = [rawTweet('tweet1', rawUser('author1')), rawTweet('tweet2', rawUser('author2'))]
+    const deps = makeDeps({
+      createOpenApiClient: vi.fn().mockResolvedValue({
+        client: {
+          getTweetApi: () => ({
+            getHomeTimeline: vi.fn().mockResolvedValue({ data: { data: tweets } }),
+            getHomeLatestTimeline: vi.fn().mockResolvedValue({ data: { data: [] } }),
+            getSearchTimeline: vi.fn().mockResolvedValue({ data: { data: [] } }),
+            getTweetDetail: vi.fn().mockResolvedValue({ data: { data: [] } }),
+            getUserTweetsAndReplies: vi.fn().mockResolvedValue({ data: { data: [] } }),
+          }),
+          getUserApi: () => ({
+            getUserByScreenName: vi.fn().mockResolvedValue({ data: rawUser('viewer1', 'v') }),
+            getUserTweetsAndReplies: vi.fn().mockResolvedValue({ data: { data: [] } }),
+          }),
+          getUserListApi: () => ({
+            getFollowing: vi.fn().mockResolvedValue({ data: [], nextCursor: undefined }),
+            getFollowers: vi.fn().mockResolvedValue({ data: [], nextCursor: undefined }),
+          }),
+          getBlocksApi: () => ({
+            getBlocks: vi.fn().mockResolvedValue({ data: [], nextCursor: undefined }),
+          }),
+        },
+      }),
+    })
+
+    await runCrawlCycle(deps)
+
+    expect(deps.sleep).toHaveBeenCalledTimes(1)
+    const waitMs = vi.mocked(deps.sleep).mock.calls[0]?.[0] ?? 0
+    expect(waitMs).toBeGreaterThan(1000)
+    expect(waitMs).toBeLessThanOrEqual(1850)
+  })
 
   it('treats a 404 ResponseError as an expected unavailable account', async () => {
     const author = rawUser('author1')
