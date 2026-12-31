@@ -81,3 +81,52 @@ describe('main', () => {
     expect(recordPolicyVersion).toHaveBeenCalled()
   })
 })
+
+async function runMain(): Promise<unknown> {
+  const { main } = await import('./index')
+  connect.mockClear()
+  vi.useFakeTimers()
+  try {
+    const result = main().then(
+      () => 'ok',
+      (error: unknown) => error,
+    )
+    await vi.runAllTimersAsync()
+    return await result
+  } finally {
+    vi.useRealTimers()
+  }
+}
+
+describe('main の起動時接続', () => {
+  const transient = new Error('FATAL: the database system is shutting down')
+
+  it.each([
+    transient,
+    new Error('FATAL: the database system is starting up'),
+    new Error('FATAL: the database system is in recovery mode'),
+    new Error('FATAL: the database system is not yet accepting connections'),
+    Object.assign(new Error("Can't reach database server"), { errorCode: 'P1001' }),
+  ])('一時的な接続エラーは再試行する: $message', async (error) => {
+    connect.mockRejectedValueOnce(error)
+
+    await expect(runMain()).resolves.toBe('ok')
+    expect(connect).toHaveBeenCalledTimes(2)
+  })
+
+  it('一時的でないエラーは再試行せずに投げる', async () => {
+    const fatal = new Error('password authentication failed')
+    leaseConnect.mockRejectedValueOnce(fatal)
+
+    await expect(runMain()).resolves.toBe(fatal)
+    expect(connect).toHaveBeenCalledTimes(1)
+  })
+
+  it('上限まで失敗が続けばエラーを投げる', async () => {
+    connect.mockRejectedValue(transient)
+
+    await expect(runMain()).resolves.toBe(transient)
+    expect(connect).toHaveBeenCalledTimes(13)
+    connect.mockResolvedValue(undefined)
+  })
+})
